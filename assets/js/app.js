@@ -35,7 +35,7 @@ A.embed = url => {
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
   if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return { src: `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed`, tall: true };
   if (/facebook\.com|fb\.watch/.test(url)) return { tall: /\/reel|\/share\/r\//.test(url), src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true` };
-  if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return { src: `https://www.tiktok.com/embed/v2/${m[1]}`, tall: true };
+  if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return { src: `https://www.tiktok.com/player/v1/${m[1]}?autoplay=1&music_info=0&description=0&rel=0`, tall: true };
   if (/\.(mp4|webm|mov)(\?|$)/i.test(url) || url.startsWith('media/')) return { file: url };
   return { src: url };
 };
@@ -235,6 +235,8 @@ function openNews(id, push = true) {
     const box = `style="aspect-ratio:${rw}/${rh};width:min(100%,calc(75vh * ${rw / rh}));max-height:none;margin:auto"`;
     m.innerHTML = e.file ? `<div class="vid" ${box}><video src="${esc(e.file)}" controls autoplay playsinline poster="${esc(n.image || '')}"></video></div>`
       : `<div class="vid" ${box}><iframe src="${esc(e.src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    const vd = m.querySelector('video');
+    if (vd) vd.play().catch(() => { vd.muted = true; vd.play().catch(() => {}); });
   } else { const t = thumbOf(n); m.innerHTML = t ? `<img src="${esc(t)}" alt="" style="view-transition-name:story-media">` : ''; }
   $('#mMeta').innerHTML = `${n.breaking ? '<span class="tag">عاجل</span>' : ''}<span class="tag cat" style="background:var(--line);color:var(--tx)">${esc(n.category)}</span><span>${esc(n.author || '')}</span><span>${A.ago(n.createdAt)}</span>`;
   $('#mTitle').textContent = n.title;

@@ -290,7 +290,7 @@ function embed(url) {
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return `https://player.vimeo.com/video/${m[1]}`;
   if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed`;
   if (/facebook\.com|fb\.watch/.test(url)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
-  if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return `https://www.tiktok.com/embed/v2/${m[1]}`;
+  if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return `https://www.tiktok.com/player/v1/${m[1]}?music_info=0&description=0&rel=0`;
   return '';
 }
 function vPreview() {
