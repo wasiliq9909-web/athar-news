@@ -286,7 +286,7 @@ const dz = $('#drop');
 dz.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
 function embed(url) {
   let m;
-  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return `https://www.youtube.com/embed/${m[1]}`;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return `https://player.vimeo.com/video/${m[1]}`;
   if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed`;
   if (/facebook\.com|fb\.watch/.test(url)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
@@ -299,7 +299,10 @@ function vPreview() {
   else if (u && embed(u)) p.innerHTML = `<div class="vid"><iframe src="${esc(embed(u))}" allowfullscreen></iframe></div>`;
   else if (editing?.video?.startsWith('media/')) p.innerHTML = `<div class="vid"><video src="${esc(raw(editing.video))}" controls></video></div><p class="muted">ملف مرفوع حالياً — ارفع ملفاً جديداً أو ضع رابطاً لاستبداله.</p>`;
   else p.innerHTML = u ? '<p class="err">رابط غير مدعوم.</p>' : '';
+  const v = p.querySelector('.vid');
+  if (v) { const tall = /shorts\/|\/reels?\/|tiktok|\/share\/r\//.test(u); const [w, h] = (F().ratio.value || (tall ? '9:16' : '16:9')).split(':').map(Number); v.style.cssText = `aspect-ratio:${w}/${h};width:min(100%,calc(70vh * ${w / h}));margin:auto`; }
 }
+$('#ed').ratio.onchange = () => vPreview();
 $('#vUrl').oninput = () => { vFile = null; $('#vFile').value = ''; vPreview(); };
 $('#vFile').onchange = e => {
   const f = e.target.files[0]; if (!f) return;

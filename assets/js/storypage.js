@@ -49,7 +49,7 @@
 <div class="meta">${n.breaking ? '<span class="tag">عاجل</span>' : ''}<span class="tag cat">${esc(n.category)}</span><time datetime="${date.toISOString()}">${esc(when)}</time>${n.author ? `<span>${esc(n.author)}</span>` : ''}</div>
 <h1>${esc(n.title)}</h1>
 ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
-${ytId(n.video) ? `<div class="vid"><iframe src="https://www.youtube.com/embed/${ytId(n.video)}" allowfullscreen loading="lazy" title="${esc(n.title)}"></iframe></div>` : img && !/og\.jpg$/.test(img) ? `<img class="lead" src="${esc(img)}" alt="">` : ''}
+${ytId(n.video) ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(n.video)}" allowfullscreen loading="lazy" title="${esc(n.title)}"></iframe></div>` : img && !/og\.jpg$/.test(img) ? `<img class="lead" src="${esc(img)}" alt="">` : ''}
 <div class="txt">${body}</div>
 </article>
 <a class="more" href="${home}">اقرأ المزيد من أخبار ${esc(site.name)}</a>
