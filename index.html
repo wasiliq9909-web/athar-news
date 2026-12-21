@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أثر نيوز | الخبر كما هو… لحظة بلحظة</title>
+<meta name="description" content="وكالة أثر نيوز الإخبارية — أخبار محلية وعربية ودولية، اقتصاد ورياضة وفن، لحظة بلحظة.">
+<meta name="theme-color" content="#E8ECF0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أثر نيوز">
+<meta property="og:title" content="أثر نيوز | الخبر كما هو… لحظة بلحظة">
+<meta property="og:description" content="وكالة أثر نيوز الإخبارية — أخبار لحظة بلحظة.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="أثر نيوز" href="feed.xml">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"أثر نيوز","alternateName":"ATHAR NEWS","logo":"assets/img/icon-512.png"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="readbar" aria-hidden="true"></div>
+
+<div id="splash" aria-hidden="true">
+  <svg class="splash-logo" viewBox="0 0 100 100"><rect class="s-tile" width="100" height="100" rx="8"/><path class="s-path" d="M12 78 31 22 50 78V22L88 78V22"/><circle class="s-dot" cx="31" cy="60" r="5.5"/><circle class="s-ring" cx="31" cy="60" r="9.5"/></svg>
+  <div class="splash-name"><b data-site="name">أثر نيوز</b><span data-site="nameEn">ATHAR NEWS</span></div>
+</div>
+
+<div class="topbar"><div class="tb-in"><span id="tbDate"></span><span class="tb-clock">🕒 <b id="tbClock"></b> بتوقيت بغداد</span><span class="tb-wx" id="tbWx"></span><span class="tb-social" id="tbSocial"></span></div></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <button class="ibtn burger" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="./" aria-label="الرئيسية"><img class="brand-logo" src="assets/img/logo.svg" alt="" width="40" height="40"><span><b data-site="name">أثر نيوز</b><small data-site="nameEn">ATHAR NEWS</small></span></a>
+    <nav class="cats" id="cats" aria-label="الأقسام"></nav>
+    <div class="hdr-tools">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث"></label>
+      <button class="ibtn" id="themeBtn" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button class="ibtn" id="bellBtn" hidden aria-label="نبّهني بالأخبار العاجلة"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button class="ibtn install-btn" id="installBtn" hidden aria-label="ثبّت التطبيق">📲<span>ثبّت التطبيق</span></button>
+    </div>
+  </div>
+  <div class="ticker" id="ticker"><span class="tk-label">عاجل</span><div class="tk-wrap"><div class="tk-track" id="tkTrack"></div></div></div>
+</header>
+
+<button class="newpill" id="newPill" hidden></button>
+<main id="main">
+  <nav class="bubbles" id="bubbles" aria-label="أثر سريع: قصص الأقسام"></nav>
+
+  <section class="seis" id="hero" aria-label="سجل الأثر: أهم الأخبار على خط الزمن">
+    <div class="seis-head"><h1 class="seis-t">سجلّ الأثر</h1><p class="seis-sub" id="seisSub">كل نبضة خبر، وارتفاعها وزنه.</p>
+      <div class="seis-ctl"><button class="sl-arrow" id="slPrev" aria-label="الخبر السابق">›</button><div class="dots" id="dots"></div><button class="sl-arrow" id="slNext" aria-label="الخبر التالي">‹</button><button class="sl-mode" id="slMode"></button><button class="qs-btn" id="qsBtn">▶ أثر سريع</button></div></div>
+    <div class="seis-graph" id="seisGraph"></div>
+    <div class="sl-progress"><i id="slProg"></i></div>
+    <div class="slider" id="slider" tabindex="0" aria-roledescription="carousel"><div class="slides" id="slides"><div class="slide on sk"></div></div></div>
+  </section>
+
+  <section class="log">
+    <div class="log-head"><h2 id="feedTitle">الحصيلة</h2><div class="chips" id="filterChips"></div></div>
+    <div class="rows" id="grid"></div>
+    <div class="empty" id="empty" hidden>لا أثر لنتائج مطابقة. جرّب كلمة أخرى أو قسماً آخر.</div>
+    <button class="more" id="moreBtn" hidden>اعرض أخباراً أقدم</button>
+  </section>
+
+  <div id="blocks"></div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-brand"><img src="assets/img/logo.svg" alt="" width="54" height="54"><div><b data-site="name">أثر نيوز</b><p data-site="about"></p></div></div>
+    <div><h4>الأكثر مشاهدة</h4><ol class="ftr-top" id="ftrTop"></ol></div>
+    <div><h4>الأقسام</h4><div class="tags" id="ftrCats"></div></div>
+    <div><h4>النشرة البريدية</h4><form class="nl" id="nlForm" hidden><input type="email" required placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" dir="ltr"><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button>اشترك</button></form><p class="nl-msg" id="nlMsg"></p><h4>تابعنا</h4><div class="social" id="social"></div><a class="mail" id="mail" href="#"></a></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> <span data-site="name">أثر نيوز</span> — <span data-site="tagline"></span></p>
+</footer>
+
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-label="أثر سريع">
+  <div class="qs-stage" id="qsStage">
+    <div class="qs-bars" id="qsBars"></div>
+    <header class="qs-top"><img src="assets/img/logo.svg" alt="" width="34" height="34"><div><b id="qsCat"></b><small id="qsAgo"></small></div><button id="qsPause" aria-label="إيقاف مؤقت">⏸</button><button id="qsX" aria-label="إغلاق">✕</button></header>
+    <div class="qs-media" id="qsMedia"></div>
+    <div class="qs-body"><h2 id="qsTitle"></h2><p id="qsSum"></p><button class="qs-read" id="qsRead">اقرأ الخبر كاملاً</button></div>
+    <button class="qs-tap prev" id="qsPrev" aria-label="السابق"></button><button class="qs-tap next" id="qsNext" aria-label="التالي"></button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden><div class="m-back" data-dclose></div><nav class="dr-box"><div class="dr-head"><img src="assets/img/logo.svg" alt="" width="40" height="40"><b data-site="name">أثر نيوز</b><button data-dclose aria-label="إغلاق">✕</button></div><div id="drLinks"></div><div class="dr-social" id="drSocial"></div></nav></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-back" data-close></div>
+  <article class="m-box">
+    <button class="m-close" data-close aria-label="إغلاق">✕</button>
+    <div class="m-media" id="mMedia"></div>
+    <div class="m-body">
+      <div class="m-meta" id="mMeta"></div>
+      <div class="m-tools" id="mTools"></div>
+      <h1 id="mTitle"></h1>
+      <p class="m-sum" id="mSum"></p>
+      <div class="m-text" id="mText"></div>
+      <div class="m-gallery" id="mGal"></div>
+      <div class="share" id="share"></div>
+      <section class="m-cm" id="mCm" hidden></section>
+      <div class="m-nav" id="mNav"></div>
+      <section class="m-rel" id="mRel"></section>
+    </div>
+  </article>
+</div>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4Z"/></svg></a>
+<button class="totop" id="totop" aria-label="للأعلى">↑</button>
+
+<div class="bot" id="bot">
+  <button class="bot-fab" id="botFab" aria-label="المساعد"><img src="assets/img/logo.svg" alt=""><span>مساعد</span></button>
+  <section class="bot-win" id="botWin" hidden aria-label="مساعد البحث">
+    <header><img src="assets/img/logo.svg" alt=""><div><b>مساعد <span data-site="name">أثر نيوز</span></b><small>مساعد بحث في أخبار الموقع</small></div><button id="botClose" aria-label="إغلاق">✕</button></header>
+    <div class="bot-msgs" id="botMsgs"></div>
+    <div class="bot-chips" id="botChips"></div>
+    <form id="botForm"><input id="botIn" autocomplete="off" placeholder="اسأل عن خبر، قسم، أو اكتب «لخّص»…"><button aria-label="إرسال">➤</button></form>
+  </section>
+</div>
+
+<div class="ibar" id="ibar" hidden><img src="assets/img/icon-192.png" alt=""><span>ثبّت تطبيق <b data-site="name">أثر نيوز</b> على جهازك</span><button id="ibarGo">ثبّت</button><button id="ibarX" aria-label="إغلاق">✕</button></div>
+<div class="modal ios" id="iosTip" hidden><div class="m-back" data-close></div><div class="m-box small"><button class="m-close" data-close>✕</button><h3>إضافة إلى الشاشة الرئيسية</h3><ol><li>افتح الموقع في <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆︎</b> في الأسفل.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>إضافة</b>.</li></ol></div></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/assistant.js"></script>
+</body>
+</html>

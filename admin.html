@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة — أثر نيوز</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="adm">
+
+<!-- STEP 1: password -->
+<section class="gate" id="gPass">
+  <form class="gate-box" id="passForm">
+    <img src="assets/img/logo.svg" alt="" width="64" height="64">
+    <h1>لوحة الإدارة</h1>
+    <p class="muted" id="passHint">أدخل كلمة السر</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="كلمة السر" required>
+    <input type="password" id="pw2" autocomplete="new-password" placeholder="أعد كتابة كلمة السر" hidden>
+    <button class="btn" id="passBtn">دخول</button>
+    <p class="err" id="passErr"></p>
+  </form>
+</section>
+
+<!-- STEP 2: GitHub token -->
+<section class="gate" id="gTok" hidden>
+  <form class="gate-box wide" id="tokForm">
+    <h2>ربط GitHub</h2>
+    <p class="muted">التوكن هو المفتاح الحقيقي للتعديل على الموقع. لا يُرسل إلى أي مكان غير GitHub.</p>
+    <div class="row2"><label>اسم الحساب<input id="owner" required dir="ltr"></label><label>اسم المستودع<input id="repo" required dir="ltr"></label></div>
+    <label>Fine-grained Token<input id="tok" type="password" required dir="ltr" placeholder="github_pat_…" autocomplete="off"></label>
+    <label class="chk"><input type="checkbox" id="remember"> تذكّرني على هذا الجهاز (يُحفظ مشفّراً بكلمة السر)</label>
+    <button class="btn">ربط</button>
+    <p class="err" id="tokErr"></p>
+    <details class="help"><summary>كيف أنشئ التوكن؟ (مرة واحدة)</summary>
+      <ol>
+        <li>ادخل GitHub ← صورتك ← <b>Settings</b> ← <b>Developer settings</b>.</li>
+        <li><b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← <b>Generate new token</b>.</li>
+        <li>الاسم: <code>athar-admin</code>، والمدة: سنة (أو حسب رغبتك).</li>
+        <li><b>Repository access</b> ← <b>Only select repositories</b> ← اختر مستودع الموقع فقط.</li>
+        <li><b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> ← <b>Read and write</b>.</li>
+        <li>اضغط <b>Generate token</b>، انسخه والصقه هنا. لا تشاركه مع أحد.</li>
+      </ol>
+    </details>
+  </form>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="side-brand"><img src="assets/img/logo.svg" alt="" width="36" height="36"><b>الإدارة</b></div>
+    <nav id="nav">
+      <button data-v="dash" class="on">📊 الإحصاءات</button>
+      <button data-v="news">📰 الأخبار</button>
+      <button data-v="edit">➕ خبر جديد</button>
+      <button data-v="cats">🗂️ الأقسام</button>
+      <button data-v="eng">💬 التفاعل</button>
+      <button data-v="media">🖼️ الوسائط</button>
+      <button data-v="settings">⚙️ الإعدادات</button>
+    </nav>
+    <div class="side-foot"><a href="./" target="_blank">↗ فتح الموقع</a><button id="logout">خروج</button></div>
+  </aside>
+
+  <main class="pane">
+    <div class="note" id="pagesNote">💡 التعديلات تُحفظ فوراً في GitHub، وتظهر في الموقع بعد دقيقة أو دقيقتين (وقت تحديث GitHub Pages).</div>
+
+    <section class="view" id="v-dash">
+      <h1>الإحصاءات</h1>
+      <div class="stats" id="stats"></div>
+      <h3>آخر الأخبار</h3><div class="list" id="dashList"></div>
+    </section>
+
+    <section class="view" id="v-news" hidden>
+      <h1>الأخبار</h1>
+      <div class="tools"><input id="nq" type="search" placeholder="بحث…"><select id="nc"></select></div>
+      <div class="list" id="newsList"></div>
+    </section>
+
+    <section class="view" id="v-edit" hidden>
+      <h1 id="edTitle">خبر جديد</h1>
+      <form id="ed" class="ed">
+        <div class="seg" id="edType"><label><input type="radio" name="type" value="text"> 📝 نص</label><label><input type="radio" name="type" value="image" checked> 🖼️ صور</label><label><input type="radio" name="type" value="video"> 🎬 فيديو</label></div>
+        <label>العنوان<input name="title" required maxlength="220"></label>
+        <label>الملخص<textarea name="summary" rows="2" maxlength="400"></textarea></label>
+        <label>نص الخبر<textarea name="body" rows="8"></textarea></label>
+        <div class="row3">
+          <label>القسم<div class="inl"><select name="category" id="edCat"></select><button type="button" class="btn sm ghost" id="newCat">➕ قسم جديد</button></div></label>
+          <label>الكاتب<input name="author"></label>
+          <label>التاريخ<input name="createdAt" type="datetime-local"></label>
+        </div>
+        <div class="flags"><label class="chk"><input type="checkbox" name="breaking"> 🔴 عاجل</label><label class="chk"><input type="checkbox" name="featured"> ⭐ رئيسي (أول السلايدر)</label><label class="chk" id="pushChk" hidden><input type="checkbox" name="push" checked> 🔔 أرسل تنبيهاً لمن فعّل التنبيهات</label></div>
+
+        <fieldset id="fsImg"><legend>الصور <small>(الأولى = الغلاف، تُضغط تلقائياً إلى WebP)</small></legend>
+          <div class="drop" id="drop"><input type="file" id="imgIn" accept="image/*" multiple hidden><p>اسحب الصور هنا أو <button type="button" class="link" id="pick">اختر من الجهاز</button></p></div>
+          <div class="thumbs" id="thumbs"></div>
+        </fieldset>
+
+        <fieldset id="fsVid"><legend>الفيديو</legend>
+          <label>رابط (YouTube / Shorts / Vimeo / Facebook / TikTok)<input name="video" id="vUrl" dir="ltr" placeholder="https://…"></label>
+          <p class="muted">أو ارفع ملف MP4 (حتى 25MB): <input type="file" id="vFile" accept="video/mp4,video/webm,video/quicktime"></p>
+          <div class="vprev" id="vPrev"></div>
+        </fieldset>
+
+        <div class="prog" id="prog" hidden><i></i><span></span></div>
+        <div class="actions"><button class="btn" id="saveBtn">💾 حفظ ونشر</button><button type="button" class="btn ghost" id="cancelEd">إلغاء</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="v-cats" hidden>
+      <h1>الأقسام</h1>
+      <form class="tools" id="catAdd"><input id="catName" placeholder="اسم قسم جديد" required><button class="btn sm">إضافة</button></form>
+      <div class="list" id="catList"></div>
+    </section>
+
+    <section class="view" id="v-eng" hidden>
+      <h1>التفاعل</h1>
+      <div class="note" id="engNote" hidden>لتفعيل العدّادات والتعليقات والنشرة والتنبيهات والذكاء الاصطناعي: أنشئ الـ Worker المجاني (الخطوات في ملف <b>دليل-الخدمات-المجانية</b>) ثم ضع رابطه في <b>الإعدادات ← رابط الخدمات</b>.</div>
+      <div id="engBody" hidden>
+        <div class="stats" id="engStats"></div>
+        <div class="actions" style="margin:16px 0"><button class="btn sm" id="pushNow">🔔 أرسل تنبيه العاجل الآن</button><button class="btn sm ghost" id="subsCsv">⬇️ قائمة المشتركين (CSV)</button></div>
+        <h3>الأكثر قراءة</h3><div class="list" id="engTop"></div>
+        <h3>تعليقات بانتظار المراجعة</h3><div class="list" id="cmPending"></div>
+        <h3>التعليقات المنشورة</h3><div class="list" id="cmApproved"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-media" hidden>
+      <h1>الوسائط</h1>
+      <p class="muted" id="mediaInfo"></p>
+      <div class="mgrid" id="mediaList"></div>
+    </section>
+
+    <section class="view" id="v-settings" hidden>
+      <h1>إعدادات الموقع</h1>
+      <form id="st" class="ed">
+        <div class="row2"><label>الاسم بالعربي<input name="name"></label><label>الاسم بالإنجليزي<input name="nameEn" dir="ltr"></label></div>
+        <label>الشعار النصي<input name="tagline"></label>
+        <label>النبذة<textarea name="about" rows="2"></textarea></label>
+        <div class="row3"><label>اللون الرئيسي<input name="color" type="color"></label><label>البريد<input name="email" type="email" dir="ltr"></label><label>واتساب (دولي)<input name="whatsapp" dir="ltr" placeholder="9647…"></label></div>
+        <label>رابط الخدمات المجانية (Cloudflare Worker)<input name="api" dir="ltr" placeholder="https://athar-api.اسمك.workers.dev"></label>
+        <label>الدومين الخاص (اختياري، مثل atharnews.com)<input name="domain" dir="ltr" placeholder="اتركه فارغاً إن لم يكن لديك دومين"></label>
+        <label>نصوص شريط العاجل الثابتة (سطر لكل نص)<textarea name="ticker" rows="3"></textarea></label>
+        <fieldset><legend>روابط التواصل</legend><div class="row3">
+          <label>فيسبوك<input name="s_facebook" dir="ltr"></label><label>إنستغرام<input name="s_instagram" dir="ltr"></label><label>يوتيوب<input name="s_youtube" dir="ltr"></label>
+          <label>تيك توك<input name="s_tiktok" dir="ltr"></label><label>X<input name="s_x" dir="ltr"></label><label>تيليغرام<input name="s_telegram" dir="ltr"></label>
+        </div></fieldset>
+        <fieldset><legend>أيقونة الشعار</legend><div class="inl"><img id="logoPrev" src="assets/img/logo.svg" width="56" height="56" alt=""><input type="file" id="logoIn" accept="image/svg+xml,image/png,image/webp"></div></fieldset>
+        <div class="actions"><button class="btn">💾 حفظ الإعدادات</button><button type="button" class="btn ghost" id="backup">⬇️ نسخة احتياطية JSON</button></div>
+      </form>
+      <form id="pwForm" class="ed box"><h3>تغيير كلمة سر الإدارة</h3><div class="row3"><input type="password" id="pwOld" placeholder="كلمة السر الحالية" required><input type="password" id="pwNew" placeholder="الجديدة (8 أحرف على الأقل)" minlength="8" required><input type="password" id="pwNew2" placeholder="تأكيد الجديدة" required></div><button class="btn sm">تغيير</button></form>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/js/storypage.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

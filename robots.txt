@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin.html
+Sitemap: https://wasiliq9909-web.github.io/athar-news/sitemap.xml
