@@ -1,16 +1,21 @@
 {
-  "name": "أثر نيوز",
-  "nameEn": "ATHAR NEWS",
-  "tagline": "الخبر كما هو… لحظة بلحظة",
-  "about": "وكالة أثر نيوز الإخبارية.",
-  "categories": [
-    "محلي",
-    "عربي",
-    "دولي",
-    "اقتصاد",
-    "رياضة",
-    "فن"
-  ],
-  "social": {},
-  "ticker": []
+ "name": "أثر نيوز",
+ "nameEn": "ATHAR NEWS",
+ "tagline": "الخبر كما هو… لحظة بلحظة",
+ "about": "وكالة أثر نيوز الإخبارية.",
+ "categories": [
+  "محلي",
+  "عربي",
+  "دولي",
+  "اقتصاد",
+  "رياضة",
+  "فن"
+ ],
+ "social": {},
+ "ticker": [],
+ "github": {
+  "owner": "wasiliq9909-web",
+  "repo": "athar-news",
+  "branch": "main"
+ }
 }
