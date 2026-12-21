@@ -243,7 +243,7 @@ function editor(n) {
   f.type.value = n?.type || 'image';
   f.title.value = n?.title || ''; f.summary.value = n?.summary || ''; f.body.value = n?.body || '';
   f.author.value = n?.author || SITE.name || ''; f.createdAt.value = localDT(n?.createdAt || Date.now());
-  f.breaking.checked = !!n?.breaking; f.featured.checked = !!n?.featured; f.video.value = n?.video && !n.video.startsWith('media/') ? n.video : '';
+  f.ratio.value = n?.ratio || ''; f.breaking.checked = !!n?.breaking; f.featured.checked = !!n?.featured; f.video.value = n?.video && !n.video.startsWith('media/') ? n.video : '';
   imgs = (n?.images?.length ? n.images : n?.image ? [n.image] : []).map(p => ({ path: p, url: raw(p) }));
   drawThumbs(); typeUI(); vPreview(); pushUI();
 }
@@ -288,6 +288,7 @@ function embed(url) {
   let m;
   if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return `https://www.youtube.com/embed/${m[1]}`;
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return `https://player.vimeo.com/video/${m[1]}`;
+  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed`;
   if (/facebook\.com|fb\.watch/.test(url)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
   if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return `https://www.tiktok.com/embed/v2/${m[1]}`;
   return '';
@@ -342,7 +343,7 @@ $('#ed').onsubmit = async e => {
     const item = {
       id, type, title: f.title.value.trim(), summary: f.summary.value.trim(), body: f.body.value.trim(), category: f.category.value,
       author: f.author.value.trim(), image: paths[0] || '', images: paths, video,
-      breaking: f.breaking.checked, featured: f.featured.checked, createdAt: new Date(f.createdAt.value || Date.now()).toISOString()
+      ratio: type === 'video' ? f.ratio.value : '', breaking: f.breaking.checked, featured: f.featured.checked, createdAt: new Date(f.createdAt.value || Date.now()).toISOString()
     };
     await saveNews(d => { const i = d.findIndex(x => String(x.id) === id); if (i >= 0) d[i] = item; else d.unshift(item); return d; }, `${editing ? 'edit' : 'add'} news ${id}`);
     if (editing) {

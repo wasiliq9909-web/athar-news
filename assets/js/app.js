@@ -33,7 +33,8 @@ A.embed = url => {
   let m;
   if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return { src: `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`, tall: /shorts\//.test(url), thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
-  if (/facebook\.com|fb\.watch/.test(url)) return { src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true` };
+  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return { src: `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed`, tall: true };
+  if (/facebook\.com|fb\.watch/.test(url)) return { tall: /\/reel|\/share\/r\//.test(url), src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true` };
   if ((m = url.match(/tiktok\.com\/.*video\/(\d+)/))) return { src: `https://www.tiktok.com/embed/v2/${m[1]}`, tall: true };
   if (/\.(mp4|webm|mov)(\?|$)/i.test(url) || url.startsWith('media/')) return { file: url };
   return { src: url };
@@ -230,8 +231,10 @@ function openNews(id, push = true) {
   const m = $('#mMedia');
   if (n.type === 'video' && n.video) {
     const e = A.embed(n.video);
-    m.innerHTML = e.file ? `<div class="vid"><video src="${esc(e.file)}" controls autoplay playsinline poster="${esc(n.image || '')}"></video></div>`
-      : `<div class="vid${e.tall ? ' tall' : ''}"><iframe src="${esc(e.src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    const [rw, rh] = (n.ratio || (e.tall ? '9:16' : '16:9')).split(':').map(Number);
+    const box = `style="aspect-ratio:${rw}/${rh};width:min(100%,calc(75vh * ${rw / rh}));max-height:none;margin:auto"`;
+    m.innerHTML = e.file ? `<div class="vid" ${box}><video src="${esc(e.file)}" controls autoplay playsinline poster="${esc(n.image || '')}"></video></div>`
+      : `<div class="vid" ${box}><iframe src="${esc(e.src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   } else { const t = thumbOf(n); m.innerHTML = t ? `<img src="${esc(t)}" alt="" style="view-transition-name:story-media">` : ''; }
   $('#mMeta').innerHTML = `${n.breaking ? '<span class="tag">عاجل</span>' : ''}<span class="tag cat" style="background:var(--line);color:var(--tx)">${esc(n.category)}</span><span>${esc(n.author || '')}</span><span>${A.ago(n.createdAt)}</span>`;
   $('#mTitle').textContent = n.title;

@@ -101,7 +101,8 @@
         </fieldset>
 
         <fieldset id="fsVid"><legend>الفيديو</legend>
-          <label>رابط (YouTube / Shorts / Vimeo / Facebook / TikTok)<input name="video" id="vUrl" dir="ltr" placeholder="https://…"></label>
+          <label>قياس الفيديو<select name="ratio"><option value="">تلقائي</option><option value="9:16">ريلز (طولي 9:16)</option><option value="16:9">عرض (16:9)</option><option value="1:1">مربع (1:1)</option><option value="4:5">منشور (4:5)</option></select></label>
+        <label>رابط (YouTube / Shorts / Vimeo / Facebook / Instagram / TikTok)<input name="video" id="vUrl" dir="ltr" placeholder="https://…"></label>
           <p class="muted">أو ارفع ملف MP4 (حتى 25MB): <input type="file" id="vFile" accept="video/mp4,video/webm,video/quicktime"></p>
           <div class="vprev" id="vPrev"></div>
         </fieldset>
